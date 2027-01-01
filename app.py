@@ -64,7 +64,7 @@ html, body, [class*="st-"], p, li, label {
     color: var(--forest) !important;
 }
 
-/* Dashboard title banner */
+/* Dashboard title banner: high-contrast warm ivory typography */
 .hero {
     background: linear-gradient(115deg, #183528 0%, #244638 62%, #42664D 100%);
     border: 1px solid #355844;
@@ -73,14 +73,19 @@ html, body, [class*="st-"], p, li, label {
     margin: 0 0 1.25rem 0;
     box-shadow: 0 5px 18px rgba(48,37,30,.10);
 }
-.hero h1 {
-    color: #F8F3EA !important;
+.hero h1, .hero h1 *,
+div.hero h1, div.hero h1 span {
+    color: #FFF9EF !important;
+    -webkit-text-fill-color: #FFF9EF !important;
+    text-shadow: 0 1px 1px rgba(0,0,0,.16);
     margin: 0 0 .25rem 0;
     font-family: Georgia, serif;
     font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 700 !important;
 }
-.hero p {
-    color: #E8E0D2 !important;
+.hero p, .hero p * {
+    color: #F0E8DA !important;
+    -webkit-text-fill-color: #F0E8DA !important;
     margin: 0;
     font-size: .98rem;
 }
@@ -166,18 +171,28 @@ h1, h2, h3, [data-testid="stHeader"] {
 }
 [data-testid="stSlider"] [data-testid="stTickBar"] { color: var(--espresso) !important; }
 
-/* Buttons and download controls */
-.stButton button, .stDownloadButton button {
+/* Buttons and download controls: force readable white text, including nested spans */
+.stButton button, .stDownloadButton button,
+.stButton button *, .stDownloadButton button * {
     background: var(--forest) !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     border: 1px solid var(--forest) !important;
     border-radius: 9px !important;
-    font-weight: 600;
+    font-weight: 700 !important;
+    opacity: 1 !important;
 }
-.stButton button:hover, .stDownloadButton button:hover {
+.stButton button:hover, .stDownloadButton button:hover,
+.stButton button:hover *, .stDownloadButton button:hover * {
     background: var(--forest-deep) !important;
     border-color: var(--forest-deep) !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+.stDownloadButton button:focus,
+.stDownloadButton button:focus-visible {
+    outline: 3px solid #B77B4B !important;
+    outline-offset: 2px !important;
 }
 
 /* Tables, expanders and separators */
